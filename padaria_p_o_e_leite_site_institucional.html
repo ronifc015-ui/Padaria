@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Padaria Pão e Leite | Pães Artesanais, Confeitaria &amp; Café no Barro Vermelho, Natal - RN</title>
+  <meta name="description" content="Padaria Pão e Leite LTDA (CNPJ 63.101.360/0001-08). Fabricação própria de pães, confeitaria, bolos, salgados e café na Rua Jaguarari, 1122 — Barro Vermelho, Natal - RN." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFFBF5',
+            flour: '#FAF2E6',
+            cardborder: '#EFE2D2',
+            espresso: {
+              DEFAULT: '#2C1A12',
+              dark: '#1E120C',
+              soft: '#5C4033',
+              muted: '#7B6052',
+            },
+            wheat: {
+              DEFAULT: '#C67D30',
+              hover: '#B06B22',
+              amber: '#D97706',
+              light: '#F59E0B',
+              pale: '#FDF3E7',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            warm: '0 14px 34px -14px rgba(44, 26, 18, 0.16)',
+            wheatglow: '0 10px 26px -8px rgba(198, 125, 48, 0.42)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF5;
+      color: #2C1A12;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .hero-warm-bg {
+      background-color: #FFFBF5;
+      background-image:
+        radial-gradient(circle at 86% 14%, rgba(245, 158, 11, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(198, 125, 48, 0.11) 0%, transparent 46%),
+        radial-gradient(rgba(198, 125, 48, 0.10) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 26px 26px;
+    }
+
+    .card-bakery {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card-bakery:hover {
+      transform: translateY(-4px);
+      border-color: rgba(198, 125, 48, 0.55);
+      box-shadow: 0 18px 34px -16px rgba(44, 26, 18, 0.18);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wheat selection:text-white">
+
+  <!-- ==================== 1. CABEÇALHO FIXO ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md border-b border-cardborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo Exclusivo SVG (Ramo de Trigo + Pão Artesanal / PL) -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl bg-espresso flex items-center justify-center shadow-sm group-hover:bg-wheat transition-colors duration-300">
+          <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+            <!-- Arco de pão artesanal -->
+            <path d="M7 26C7 17.5 12.8 11 20 11C27.2 11 33 17.5 33 26C33 27.6 31.6 29 30 29H10C8.4 29 7 27.6 7 26Z" stroke="#F59E0B" stroke-width="2" fill="rgba(245,158,11,0.14)" />
+            <!-- Cortes do pão / Ramo de trigo minimalista -->
+            <path d="M15 14L17 17.5M20 12.5V16.5M25 14L23 17.5" stroke="#FDE68A" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Monograma PL -->
+            <text x="20" y="25.8" text-anchor="middle" fill="#FFFBF5" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="9.5" letter-spacing="0.5">PL</text>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display text-lg sm:text-xl font-bold tracking-tight text-espresso leading-none">
+            Pão e Leite
+          </span>
+          <span class="block text-[10px] tracking-[0.22em] text-wheat uppercase mt-1 font-semibold">
+            Padaria &amp; Confeitaria
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-espresso-soft">
+        <a href="#inicio" class="hover:text-wheat transition-colors">Início</a>
+        <a href="#sobre" class="hover:text-wheat transition-colors">Sobre</a>
+        <a href="#cardapio" class="hover:text-wheat transition-colors">Cardápio</a>
+        <a href="#encomendas" class="hover:text-wheat transition-colors">Encomendas</a>
+        <a href="#localizacao" class="hover:text-wheat transition-colors">Localização</a>
+      </nav>
+
+      <!-- Botão CTA + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <button onclick="openOrderModal('Pão Francês & Pães Artesanais')" class="bg-wheat hover:bg-wheat-hover text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-wheatglow cursor-pointer">
+          Fazer Encomenda
+        </button>
+        <button id="mobileMenuBtn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-xl border border-cardborder bg-white text-espresso hover:border-wheat transition">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-cardborder px-6 py-5 space-y-2 text-sm shadow-warm">
+      <a href="#inicio" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-espresso hover:bg-flour hover:text-wheat transition">Início</a>
+      <a href="#sobre" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-espresso hover:bg-flour hover:text-wheat transition">Sobre</a>
+      <a href="#cardapio" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-espresso hover:bg-flour hover:text-wheat transition">Cardápio</a>
+      <a href="#encomendas" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-espresso hover:bg-flour hover:text-wheat transition">Encomendas</a>
+      <a href="#localizacao" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-medium text-espresso hover:bg-flour hover:text-wheat transition">Localização</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="inicio" class="hero-warm-bg pt-32 pb-20 lg:pt-40 lg:pb-28 border-b border-cardborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Conteúdo Editorial -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-wheat-pale border border-wheat/30 text-wheat text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-wheat-light animate-pulse"></span>
+            Barro Vermelho • Natal - RN • Produção Própria
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.1] text-espresso">
+            O sabor do pão quentinho e da confeitaria <span class="text-wheat italic">feita em casa</span> todos os dias.
+          </h1>
+
+          <p class="text-espresso-soft text-base sm:text-lg max-w-2xl leading-relaxed">
+            Na <strong class="text-espresso font-semibold">Padaria Pão e Leite</strong>, cada fornada une ingredientes selecionados, cuidado artesanal e o aconchego de uma padaria de bairro no coração do Barro Vermelho.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#cardapio" class="bg-espresso hover:bg-wheat text-white font-bold px-7 py-4 rounded-xl transition shadow-warm flex items-center gap-2.5">
+              <span>Ver Cardápio</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="https://wa.me/558487960735?text=Ol%C3%A1%2C%20Padaria%20P%C3%A3o%20e%20Leite!%20Gostaria%20de%20fazer%20uma%20encomenda." target="_blank" rel="noopener noreferrer" class="px-7 py-4 rounded-xl border border-cardborder bg-white hover:border-wheat text-espresso font-semibold transition flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Encomendar no WhatsApp
+            </a>
+          </div>
+
+          <!-- 3 Indicadores Rápidos -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-cardborder max-w-xl">
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-wheat">Fornadas Frescas</p>
+              <p class="text-xs text-espresso-muted mt-0.5">Manhã e tarde</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-espresso">Produção Própria</p>
+              <p class="text-xs text-espresso-muted mt-0.5">Receitas selecionadas</p>
+            </div>
+            <div>
+              <p class="font-display text-lg sm:text-xl font-bold text-wheat-amber">Atendimento Diário</p>
+              <p class="text-xs text-espresso-muted mt-0.5">06:00 às 21:00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Lateral Institucional -->
+        <div class="lg:col-span-5">
+          <div class="bg-white border border-cardborder rounded-3xl p-7 sm:p-9 shadow-warm relative">
+            <div class="absolute -top-3 -right-3 w-24 h-24 bg-wheat-light/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex flex-col items-center text-center border border-cardborder rounded-2xl p-6 sm:p-7 bg-flour/60">
+              <div class="w-20 h-20 rounded-2xl bg-espresso flex items-center justify-center mb-4 shadow-sm">
+                <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none">
+                  <path d="M8 31C8 21 15 13 24 13C33 13 40 21 40 31C40 33 38.2 35 36 35H12C9.8 35 8 33 8 31Z" stroke="#F59E0B" stroke-width="2.4" fill="rgba(245,158,11,0.16)" />
+                  <path d="M17.5 16.5L20 21M24 14.5V19.5M30.5 16.5L28 21" stroke="#FDE68A" stroke-width="2" stroke-linecap="round" />
+                  <text x="24" y="31" text-anchor="middle" fill="#FFFBF5" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="11.5" letter-spacing="0.6">PL</text>
+                </svg>
+              </div>
+
+              <span class="text-[11px] uppercase tracking-[0.26em] text-wheat font-bold">Barro Vermelho • Natal - RN</span>
+              <h2 class="font-display text-2xl font-bold text-espresso mt-1">
+                Padaria Pão e Leite
+              </h2>
+              <p class="text-xs text-espresso-muted mt-1">
+                Rua Jaguarari, 1122 • CEP 59030-500
+              </p>
+
+              <div class="w-full h-px bg-cardborder my-5"></div>
+
+              <div class="w-full space-y-2.5 text-left text-xs sm:text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-espresso-muted">Horário</span>
+                  <span class="text-espresso font-semibold">Todos os dias, 06:00 às 21:00</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-espresso-muted">WhatsApp Único</span>
+                  <a href="https://wa.me/558487960735" target="_blank" rel="noopener noreferrer" class="text-wheat hover:underline font-bold">(84) 8796-0735</a>
+                </div>
+                <div class="flex justify-between gap-2 pt-1">
+                  <span class="text-espresso-muted">E-mail</span>
+                  <a href="mailto:paoleitenatal@gmail.com" class="text-espresso hover:text-wheat font-medium truncate max-w-[195px]">paoleitenatal@gmail.com</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-espresso-muted px-1">
+              <span class="font-mono">CNPJ: 63.101.360/0001-08</span>
+              <button onclick="openOrderModal('Pão Francês & Pães Artesanais')" class="text-wheat hover:text-espresso font-bold transition cursor-pointer">
+                Encomendar &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SOBRE NÓS ==================== -->
+  <section id="sobre" class="py-20 lg:py-24 border-b border-cardborder bg-flour/45">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-wheat">Nossa História</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso leading-tight">
+            Tradição no forno e dedicação em cada detalhe.
+          </h2>
+          <p class="text-espresso-soft leading-relaxed">
+            Inaugurada em <strong class="text-espresso font-semibold">08 de outubro de 2025</strong> na <strong class="text-espresso font-semibold">Rua Jaguarari, 1122 — Barro Vermelho, Natal - RN</strong>, a <strong class="text-espresso font-semibold">Padaria Pão e Leite LTDA</strong> tem como atividade principal a fabricação de produtos de padaria e confeitaria com predominância de produção própria (<span class="font-mono text-xs bg-white px-2 py-0.5 rounded border border-cardborder">CNAE 10.91-1-02</span>).
+          </p>
+          <p class="text-espresso-soft leading-relaxed">
+            Nosso propósito é oferecer pão fresco, bolos caseiros, salgados assados e um café acolhedor para começar bem o dia ou celebrar momentos especiais em família.
+          </p>
+        </div>
+
+        <!-- 4 Pilares em Cards -->
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5 reveal">
+          <div class="bg-white border border-cardborder rounded-2xl p-6 card-bakery">
+            <div class="w-11 h-11 rounded-xl bg-wheat-pale text-wheat flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 15c0-4.418 3.582-8 8-8s8 3.582 8 8a2 2 0 01-2 2H6a2 2 0 01-2-2z" />
+                <path stroke-linecap="round" d="M9 9.5l1.5 2M15 9.5l-1.5 2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso mb-2">Pães Artesanais &amp; Tradicionais</h3>
+            <p class="text-sm text-espresso-soft leading-relaxed">
+              Pão francês crocante, pães macios de leite, massas doces e fornadas quentinhas ao longo do dia.
+            </p>
+          </div>
+
+          <div class="bg-white border border-cardborder rounded-2xl p-6 card-bakery">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-wheat-amber flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a3 3 0 00-3 3h6a3 3 0 00-3-3zM5 13h14a2 2 0 012 2v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4a2 2 0 012-2z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso mb-2">Confeitaria &amp; Bolos</h3>
+            <p class="text-sm text-espresso-soft leading-relaxed">
+              Bolos caseiros, tortas confeitadas, docinhos e sobremesas feitas na nossa própria cozinha.
+            </p>
+          </div>
+
+          <div class="bg-white border border-cardborder rounded-2xl p-6 card-bakery">
+            <div class="w-11 h-11 rounded-xl bg-wheat-pale text-wheat flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h12v7a5 5 0 01-5 5H9a5 5 0 01-5-5V8zm12 1h2a2 2 0 010 4h-2" />
+                <path stroke-linecap="round" d="M8 3v2M12 3v2" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso mb-2">Café &amp; Lanches Rápidos</h3>
+            <p class="text-sm text-espresso-soft leading-relaxed">
+              Salgados assados e fritos, mistos na chapa, café passado na hora e bebidas geladas.
+            </p>
+          </div>
+
+          <div class="bg-white border border-cardborder rounded-2xl p-6 card-bakery">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-wheat-amber flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8m16 0H4m16 0V8a2 2 0 00-2-2h-2.5a2.5 2.5 0 00-3.5-2.3A2.5 2.5 0 008.5 6H6a2 2 0 00-2 2v4m8-6v16" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-espresso mb-2">Encomendas para Eventos</h3>
+            <p class="text-sm text-espresso-soft leading-relaxed">
+              Cestas de café da manhã, kits festa, coffee breaks empresariais e pedidos sob medida.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CARDÁPIO INTERATIVO FILTRÁVEL ==================== -->
+  <section id="cardapio" class="py-20 lg:py-24 border-b border-cardborder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-wheat">Nosso Cardápio</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-2">
+          Delícias preparadas com produção própria
+        </h2>
+        <p class="text-espresso-soft text-sm sm:text-base mt-3">
+          Filtre por categoria e clique em <strong class="text-espresso">Encomendar</strong> para abrir o pedido com o item já selecionado.
+        </p>
+
+        <!-- Abas de Filtro -->
+        <div class="mt-7 inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-flour border border-cardborder">
+          <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-white transition cursor-pointer">
+            Todos
+          </button>
+          <button data-filter="paes" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-espresso-soft hover:text-espresso transition cursor-pointer">
+            Pães &amp; Massas
+          </button>
+          <button data-filter="confeitaria" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-espresso-soft hover:text-espresso transition cursor-pointer">
+            Confeitaria &amp; Bolos
+          </button>
+          <button data-filter="salgados" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-espresso-soft hover:text-espresso transition cursor-pointer">
+            Salgados &amp; Café
+          </button>
+          <button data-filter="cestas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-espresso-soft hover:text-espresso transition cursor-pointer">
+            Laticínios &amp; Cestas
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de 6 Cards -->
+      <div id="menuGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <article data-category="paes" class="menu-card reveal bg-white border border-cardborder rounded-2xl p-6 flex flex-col justify-between card-bakery">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat font-bold">Pães &amp; Massas</span>
+              <span class="text-[11px] font-semibold text-espresso bg-wheat-pale px-2.5 py-1 rounded-full">Fornada Quente</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Pão Francês &amp; Pães Artesanais</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Pão francês crocante por fora e macio por dentro, pão de leite, pão sovado, carioca e massas especiais assadas diariamente.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Unidade ou encomenda</span>
+            <button onclick="openOrderModal('Pão Francês & Pães Artesanais')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="paes" class="menu-card reveal bg-white border border-wheat/45 rounded-2xl p-6 flex flex-col justify-between card-bakery relative">
+          <span class="absolute -top-3 right-5 bg-wheat text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+            Queridinho
+          </span>
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat font-bold">Pães &amp; Massas</span>
+              <span class="text-[11px] font-semibold text-espresso bg-wheat-pale px-2.5 py-1 rounded-full">Doce &amp; Macio</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Pães Doces, Brioches &amp; Rosquinhas</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Rosquinhas com açúcar e canela, pão doce de creme, coco, brioches amanteigados e tranças fresquinhas para o café da tarde.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Pronta entrega</span>
+            <button onclick="openOrderModal('Pães Doces, Brioches & Rosquinhas')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="confeitaria" class="menu-card reveal bg-white border border-cardborder rounded-2xl p-6 flex flex-col justify-between card-bakery">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat-amber font-bold">Confeitaria &amp; Bolos</span>
+              <span class="text-[11px] font-semibold text-espresso bg-amber-50 px-2.5 py-1 rounded-full">Sob Medida</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Bolos Caseiros &amp; Tortas Confeitadas</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Bolos fofinhos de milho, macaxeira, chocolate e cenoura, além de tortas decoradas para aniversários e comemorações.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Aceitamos encomendas</span>
+            <button onclick="openOrderModal('Bolos Caseiros & Tortas Confeitadas')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="confeitaria" class="menu-card reveal bg-white border border-cardborder rounded-2xl p-6 flex flex-col justify-between card-bakery">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat-amber font-bold">Confeitaria &amp; Bolos</span>
+              <span class="text-[11px] font-semibold text-espresso bg-amber-50 px-2.5 py-1 rounded-full">Eventos</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Docinhos, Sonhos &amp; Sobremesas</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Sonhos recheados de creme, brigadeiros, beijinhos, pudins e doces em bandeja ou por cento para sua festa.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Varejo ou cento</span>
+            <button onclick="openOrderModal('Docinhos, Sonhos & Sobremesas')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-category="salgados" class="menu-card reveal bg-white border border-cardborder rounded-2xl p-6 flex flex-col justify-between card-bakery">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat font-bold">Salgados &amp; Café</span>
+              <span class="text-[11px] font-semibold text-espresso bg-wheat-pale px-2.5 py-1 rounded-full">Lanche Quente</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Salgados Assados, Fritos &amp; Café</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Coxinhas, empadas, pastéis de forno, esfihas, sanduíches naturais, pão na chapa e café fresco passado na hora.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Balcão ou kit festa</span>
+            <button onclick="openOrderModal('Salgados Assados, Fritos & Café')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-category="cestas" class="menu-card reveal bg-white border border-cardborder rounded-2xl p-6 flex flex-col justify-between card-bakery">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-[11px] uppercase tracking-wider text-wheat-amber font-bold">Laticínios &amp; Cestas</span>
+              <span class="text-[11px] font-semibold text-espresso bg-amber-50 px-2.5 py-1 rounded-full">Especial</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-espresso mt-3">Laticínios, Frios &amp; Cestas de Café</h3>
+            <p class="text-sm text-espresso-soft mt-2 leading-relaxed">
+              Leites, queijos, iogurtes, manteigas e frios selecionados, além de cestas de café da manhã e kits para empresas.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-cardborder flex items-center justify-between">
+            <span class="text-xs text-espresso-muted">Personalizamos seu kit</span>
+            <button onclick="openOrderModal('Laticínios, Frios & Cestas de Café')" class="text-xs font-bold text-wheat hover:text-espresso flex items-center gap-1 cursor-pointer">
+              Encomendar <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. ENCOMENDAS (FORMULÁRIO RÁPIDO) ==================== -->
+  <section id="encomendas" class="py-20 lg:py-24 border-b border-cardborder bg-flour/45">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-wheat">Encomendas &amp; Orçamentos</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-2">
+          Faça seu pedido com antecedência
+        </h2>
+        <p class="text-espresso-soft text-sm sm:text-base mt-2">
+          Preencha os dados abaixo para gerar um protocolo exclusivo (<span class="font-mono font-bold text-wheat">PL-XXXX</span>), copiar o resumo ou enviar direto no nosso WhatsApp.
+        </p>
+      </div>
+
+      <div class="bg-white border border-cardborder rounded-3xl p-6 sm:p-9 shadow-warm">
+        <form id="quickOrderForm" class="space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quickName" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1.5">Seu Nome *</label>
+              <input type="text" id="quickName" required placeholder="Ex: Maria Clara" class="w-full px-4 py-3 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+            </div>
+            <div>
+              <label for="quickPhone" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1.5">Telefone / WhatsApp *</label>
+              <input type="tel" id="quickPhone" required placeholder="(84) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="quickItem" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1.5">Categoria / Produto *</label>
+              <select id="quickItem" class="w-full px-4 py-3 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat">
+                <option value="Pão Francês & Pães Artesanais">Pão Francês &amp; Pães Artesanais</option>
+                <option value="Pães Doces, Brioches & Rosquinhas">Pães Doces, Brioches &amp; Rosquinhas</option>
+                <option value="Bolos Caseiros & Tortas Confeitadas">Bolos Caseiros &amp; Tortas Confeitadas</option>
+                <option value="Docinhos, Sonhos & Sobremesas">Docinhos, Sonhos &amp; Sobremesas</option>
+                <option value="Salgados Assados, Fritos & Café">Salgados Assados, Fritos &amp; Café</option>
+                <option value="Laticínios, Frios & Cestas de Café">Laticínios, Frios &amp; Cestas de Café</option>
+              </select>
+            </div>
+            <div>
+              <label for="quickDate" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1.5">Data Desejada *</label>
+              <input type="date" id="quickDate" required class="w-full px-4 py-3 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+            </div>
+          </div>
+
+          <div>
+            <label for="quickDetails" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1.5">Quantidade / Detalhes do Pedido *</label>
+            <textarea id="quickDetails" rows="3" required placeholder="Ex: 1 torta de chocolate para 15 pessoas e 50 salgados variados" class="w-full px-4 py-3 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat resize-none"></textarea>
+          </div>
+
+          <div id="quickError" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+          <button type="submit" class="w-full bg-wheat hover:bg-wheat-hover text-white font-bold py-3.5 rounded-xl transition shadow-wheatglow cursor-pointer">
+            Gerar Protocolo PL-XXXX
+          </button>
+        </form>
+
+        <!-- Resultado do Protocolo -->
+        <div id="quickResultBox" class="hidden mt-6 p-5 rounded-2xl bg-flour border border-wheat/40 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-display text-lg font-bold text-espresso">Encomenda Registrada</span>
+            <span id="quickProtocolBadge" class="px-3 py-1 rounded-full bg-espresso text-amber-200 font-mono text-xs font-bold"></span>
+          </div>
+
+          <pre id="quickFormattedSummary" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-espresso bg-white p-4 rounded-xl border border-cardborder leading-relaxed"></pre>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="copySummary('quickFormattedSummary', 'quickCopyFeedback')" class="px-4 py-2.5 rounded-xl border border-cardborder bg-white hover:border-wheat text-espresso text-xs font-bold transition cursor-pointer">
+                Copiar Pedido
+              </button>
+              <button type="button" onclick="sendSummaryToWhatsApp('quickFormattedSummary')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                Enviar no WhatsApp
+              </button>
+            </div>
+            <span id="quickCopyFeedback" class="text-xs text-emerald-700 font-bold hidden">Pedido copiado!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. LOCALIZAÇÃO & CONTATO ==================== -->
+  <section id="localizacao" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-wheat">Localização &amp; Contato</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-espresso mt-2">
+          Venha nos visitar no Barro Vermelho
+        </h2>
+        <p class="text-espresso-soft text-sm sm:text-base mt-2">
+          Esperamos você com pão quentinho, café fresco e atendimento acolhedor todos os dias.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <!-- Endereço -->
+        <div class="p-6 rounded-2xl bg-white border border-cardborder card-bakery flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-wheat font-bold">Endereço Oficial</p>
+            <p class="font-display text-xl font-bold text-espresso mt-2">Rua Jaguarari, 1122</p>
+            <p class="text-sm text-espresso-soft mt-1">Barro Vermelho • Natal - RN</p>
+            <p class="text-xs text-espresso-muted mt-0.5">CEP 59030-500</p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jaguarari,+1122,+Barro+Vermelho,+Natal+-+RN,+59030-500" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-wheat hover:text-espresso transition">
+            <span>Abrir no Google Maps</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14v-7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- WhatsApp Único -->
+        <div class="p-6 rounded-2xl bg-white border border-cardborder card-bakery flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-wheat font-bold">Telefone / WhatsApp Único</p>
+            <p class="font-display text-2xl font-bold text-espresso mt-2">(84) 8796-0735</p>
+            <p class="text-sm text-espresso-soft mt-1">Atendimento rápido para dúvidas e encomendas.</p>
+          </div>
+          <a href="https://wa.me/558487960735" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 hover:underline">
+            <span>Conversar no WhatsApp &rarr;</span>
+          </a>
+        </div>
+
+        <!-- E-mail & Horário -->
+        <div class="p-6 rounded-2xl bg-white border border-cardborder card-bakery flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-wheat font-bold">E-mail &amp; Funcionamento</p>
+            <a href="mailto:paoleitenatal@gmail.com" class="font-semibold text-espresso mt-2 block hover:text-wheat transition break-all text-sm">
+              paoleitenatal@gmail.com
+            </a>
+            <p class="text-sm text-espresso-soft mt-3">
+              <strong class="text-espresso">Horário:</strong> Todos os dias, das 06:00 às 21:00
+            </p>
+          </div>
+          <span class="mt-4 text-xs text-espresso-muted">Aberto de segunda a domingo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. RODAPÉ CORPORATIVO ==================== -->
+  <footer class="bg-espresso-dark text-amber-100/80 py-12 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-espresso border border-wheat/40 flex items-center justify-center">
+            <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none">
+              <path d="M7 26C7 17.5 12.8 11 20 11C27.2 11 33 17.5 33 26C33 27.6 31.6 29 30 29H10C8.4 29 7 27.6 7 26Z" stroke="#F59E0B" stroke-width="2" fill="rgba(245,158,11,0.16)" />
+              <text x="20" y="25.8" text-anchor="middle" fill="#FFFBF5" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="9.5">PL</text>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display text-lg font-bold text-white tracking-wide">Padaria Pão e Leite</span>
+            <p class="text-amber-100/60 mt-0.5">Fabricação própria de pães, confeitaria e café no Barro Vermelho, Natal - RN.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-6 font-medium text-amber-100/80">
+          <a href="#inicio" class="hover:text-wheat-light transition">Início</a>
+          <a href="#sobre" class="hover:text-wheat-light transition">Sobre</a>
+          <a href="#cardapio" class="hover:text-wheat-light transition">Cardápio</a>
+          <a href="#encomendas" class="hover:text-wheat-light transition">Encomendas</a>
+          <a href="#localizacao" class="hover:text-wheat-light transition">Localização</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 leading-relaxed">
+        <div>
+          <p class="text-white font-semibold">
+            PADARIA PAO E LEITE LTDA — CNPJ: 63.101.360/0001-08 • IE (RN): 207025606
+          </p>
+          <p class="text-amber-100/65 mt-0.5">
+            Rua Jaguarari, 1122 — Barro Vermelho, Natal - RN, CEP 59030-500 • WhatsApp: (84) 8796-0735 • E-mail: paoleitenatal@gmail.com
+          </p>
+        </div>
+        <p class="sm:text-right text-amber-100/60">
+          &copy; <span id="currentYear"></span> Padaria Pão e Leite LTDA. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 8. MODAL INTERATIVO DE ENCOMENDA ==================== -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-dark/75 backdrop-blur-sm p-4">
+    <div class="bg-white border border-cardborder rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closeOrderModal()" aria-label="Fechar modal" class="absolute top-4 right-4 text-espresso-muted hover:text-espresso p-1.5 rounded-xl hover:bg-flour transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] uppercase tracking-[0.24em] text-wheat font-bold">Encomenda Rápida</span>
+      <h3 class="font-display text-2xl font-bold text-espresso mt-1">Padaria Pão e Leite</h3>
+      <p class="text-xs text-espresso-muted mt-1 mb-5">Gere seu protocolo exclusivo e envie direto para o nosso WhatsApp.</p>
+
+      <form id="modalOrderForm" class="space-y-3.5" novalidate>
+        <div>
+          <label for="modalName" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1">Seu Nome *</label>
+          <input type="text" id="modalName" required placeholder="Digite seu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+        </div>
+
+        <div>
+          <label for="modalPhone" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1">Telefone / WhatsApp *</label>
+          <input type="tel" id="modalPhone" required placeholder="(84) 99999-9999" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+        </div>
+
+        <div>
+          <label for="modalItem" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1">Categoria / Produto *</label>
+          <select id="modalItem" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat">
+            <option value="Pão Francês & Pães Artesanais">Pão Francês &amp; Pães Artesanais</option>
+            <option value="Pães Doces, Brioches & Rosquinhas">Pães Doces, Brioches &amp; Rosquinhas</option>
+            <option value="Bolos Caseiros & Tortas Confeitadas">Bolos Caseiros &amp; Tortas Confeitadas</option>
+            <option value="Docinhos, Sonhos & Sobremesas">Docinhos, Sonhos &amp; Sobremesas</option>
+            <option value="Salgados Assados, Fritos & Café">Salgados Assados, Fritos &amp; Café</option>
+            <option value="Laticínios, Frios & Cestas de Café">Laticínios, Frios &amp; Cestas de Café</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="modalDate" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1">Data Desejada *</label>
+          <input type="date" id="modalDate" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+        </div>
+
+        <div>
+          <label for="modalDetails" class="block text-xs uppercase tracking-wider text-espresso-muted font-bold mb-1">Quantidade / Detalhes *</label>
+          <input type="text" id="modalDetails" required placeholder="Ex: 2 bolos caseiros e 30 pães de leite" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-cardborder text-espresso text-sm focus:outline-none focus:border-wheat" />
+        </div>
+
+        <div id="modalError" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold"></div>
+
+        <button type="submit" class="w-full bg-wheat hover:bg-wheat-hover text-white font-bold py-3 rounded-xl transition shadow-wheatglow cursor-pointer">
+          Gerar Protocolo PL-XXXX
+        </button>
+      </form>
+
+      <!-- Resultado no Modal -->
+      <div id="modalResultBox" class="hidden mt-5 p-4 rounded-2xl bg-flour border border-wheat/40 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-display text-base font-bold text-espresso">Protocolo Confirmado</span>
+          <span id="modalProtocolBadge" class="px-2.5 py-0.5 rounded-full bg-espresso text-amber-200 font-mono text-xs font-bold"></span>
+        </div>
+        <pre id="modalFormattedSummary" class="whitespace-pre-wrap font-sans text-xs text-espresso bg-white p-3 rounded-xl border border-cardborder leading-relaxed"></pre>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copySummary('modalFormattedSummary', 'modalCopyFeedback')" class="px-3.5 py-2 rounded-xl border border-cardborder bg-white hover:border-wheat text-espresso text-xs font-bold transition cursor-pointer">
+              Copiar Pedido
+            </button>
+            <button type="button" onclick="sendSummaryToWhatsApp('modalFormattedSummary')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+              Enviar no WhatsApp
+            </button>
+          </div>
+          <span id="modalCopyFeedback" class="text-[11px] text-emerald-700 font-bold hidden">Copiado!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS INTERATIVOS ==================== -->
+  <script>
+    // Número oficial único de WhatsApp da Padaria Pão e Leite
+    const WHATSAPP_NUMBER = '558487960735';
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Definir data mínima como hoje nos campos de data
+    const todayStr = new Date().toISOString().split('T')[0];
+    const quickDateInput = document.getElementById('quickDate');
+    const modalDateInput = document.getElementById('modalDate');
+    if (quickDateInput) {
+      quickDateInput.min = todayStr;
+      quickDateInput.value = todayStr;
+    }
+    if (modalDateInput) {
+      modalDateInput.min = todayStr;
+      modalDateInput.value = todayStr;
+    }
+
+    // Controle do menu mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (isHidden) {
+        mobileMenu.classList.remove('hidden');
+        menuIconOpen.classList.add('hidden');
+        menuIconClose.classList.remove('hidden');
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Filtro em tempo real do cardápio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-espresso', 'text-white', 'font-bold');
+          b.classList.add('text-espresso-soft', 'font-medium');
+        });
+        btn.classList.add('bg-espresso', 'text-white', 'font-bold');
+        btn.classList.remove('text-espresso-soft', 'font-medium');
+
+        const filter = btn.getAttribute('data-filter');
+        menuCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Controle do modal de encomenda
+    const orderModal = document.getElementById('orderModal');
+    const modalItemSelect = document.getElementById('modalItem');
+
+    function openOrderModal(itemName) {
+      if (itemName && modalItemSelect) {
+        modalItemSelect.value = itemName;
+      }
+      document.getElementById('modalError').classList.add('hidden');
+      document.getElementById('modalResultBox').classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      orderModal.classList.remove('hidden');
+      orderModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !orderModal.classList.contains('hidden')) {
+        closeOrderModal();
+      }
+    });
+
+    // Formata data YYYY-MM-DD para DD/MM/YYYY
+    function formatDateBR(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate;
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Gera protocolo exclusivo PL-XXXX
+    function buildOrderProtocol(name, phone, item, dateStr, details) {
+      const protocol = 'PL-' + Math.floor(1000 + Math.random() * 9000);
+      const summary =
+        `PADARIA PAO E LEITE LTDA (CNPJ: 63.101.360/0001-08)\n` +
+        `Protocolo: ${protocol}\n` +
+        `Cliente: ${name}\n` +
+        `WhatsApp: ${phone}\n` +
+        `Categoria/Item: ${item}\n` +
+        `Data Desejada: ${formatDateBR(dateStr)}\n` +
+        `Detalhes: ${details}\n` +
+        `Endereço: Rua Jaguarari, 1122 - Barro Vermelho, Natal - RN`;
+      return { protocol, summary };
+    }
+
+    // Submissão do formulário rápido
+    document.getElementById('quickOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('quickName').value.trim();
+      const phone = document.getElementById('quickPhone').value.trim();
+      const item = document.getElementById('quickItem').value;
+      const dateStr = document.getElementById('quickDate').value;
+      const details = document.getElementById('quickDetails').value.trim();
+      const errorBox = document.getElementById('quickError');
+
+      if (name.length < 2 || !phone || !dateStr || !details) {
+        errorBox.textContent = 'Por favor, preencha todos os campos obrigatórios para gerar seu protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('quickCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, phone, item, dateStr, details);
+
+      document.getElementById('quickProtocolBadge').textContent = protocol;
+      document.getElementById('quickFormattedSummary').textContent = summary;
+      document.getElementById('quickResultBox').classList.remove('hidden');
+    });
+
+    // Submissão do modal
+    document.getElementById('modalOrderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const phone = document.getElementById('modalPhone').value.trim();
+      const item = modalItemSelect.value;
+      const dateStr = document.getElementById('modalDate').value;
+      const details = document.getElementById('modalDetails').value.trim();
+      const errorBox = document.getElementById('modalError');
+
+      if (name.length < 2 || !phone || !dateStr || !details) {
+        errorBox.textContent = 'Por favor, preencha todos os campos obrigatórios para gerar seu protocolo.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      document.getElementById('modalCopyFeedback').classList.add('hidden');
+      const { protocol, summary } = buildOrderProtocol(name, phone, item, dateStr, details);
+
+      document.getElementById('modalProtocolBadge').textContent = protocol;
+      document.getElementById('modalFormattedSummary').textContent = summary;
+      document.getElementById('modalResultBox').classList.remove('hidden');
+    });
+
+    // Copiar resumo com 1 clique
+    function copySummary(preElementId, feedbackElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const feedback = document.getElementById(feedbackElementId);
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        feedback.textContent = 'Pedido copiado!';
+        feedback.classList.remove('hidden');
+      } catch (err) {
+        feedback.textContent = 'Selecione o texto acima para copiar.';
+        feedback.classList.remove('hidden');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Enviar resumo formatado direto no WhatsApp
+    function sendSummaryToWhatsApp(preElementId) {
+      const text = document.getElementById(preElementId).textContent;
+      const encoded = encodeURIComponent(`Olá, Padaria Pão e Leite! Gostaria de confirmar a seguinte encomenda:\n\n${text}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Animação suave ao rolar a página
+    document.addEventListener('DOMContentLoaded', () => {
+      const reveals = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -25px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
